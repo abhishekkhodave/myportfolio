@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/portfolio.db
+      CORS_ORIGINS: ""
+    volumes:
+      - portfolio-data:/data                       # messages and projects live here
+      - ./backend/app/content:/app/app/content:ro  # profile.json, resume.pdf, profile photo
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+volumes:
+  portfolio-data:

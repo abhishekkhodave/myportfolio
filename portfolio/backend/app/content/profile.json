@@ -1,0 +1,108 @@
+{
+  "name": "Abhishek Khodave",
+  "title": "Software Engineer, full-stack",
+  "location": "Pune, India",
+  "email": "khodaveabhishek019@gmail.com",
+  "summary": "I build Spring Boot microservices and REST APIs, and the Angular and React interfaces that sit on top of them. Three years at KPIT Technologies, most recently shipping a CI/CD dashboard used by Honda engineering teams.",
+  "about": "I like work where a backend service and its screen are designed together: clear APIs, reusable components, and a deployment that is easy to repeat. I containerise with Docker, put Nginx in front, and run on AWS.",
+  "stats": [
+    { "value": "3 years", "label": "full-stack experience" },
+    { "value": "4.99 / 5", "label": "client satisfaction on the Honda project" },
+    { "value": "8.71", "label": "CGPA, B.E. Information Technology" }
+  ],
+  "stages": [
+    {
+      "id": "education",
+      "name": "Education",
+      "when": "2019 – 2023",
+      "jobs": [
+        {
+          "id": "be-it",
+          "label": "B.E. Information Technology",
+          "status": "passed",
+          "title": "B.E. in Information Technology",
+          "meta": "SVMP's College of Engineering, Pune · Savitribai Phule Pune University · 2019 – 2023",
+          "tags": ["CGPA 8.71"],
+          "bullets": [
+            "Completed the degree with a CGPA of 8.71.",
+            "Built the Java, web and database foundations that my professional work started from."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpit",
+      "name": "KPIT Technologies",
+      "when": "Oct 2023 – Present",
+      "jobs": [
+        {
+          "id": "honda-cicd",
+          "label": "Honda CI/CD Dashboard",
+          "status": "running",
+          "title": "Honda CI/CD Dashboard",
+          "meta": "Software Engineer · KPIT Technologies, Pune",
+          "tags": ["Spring Boot", "Angular", "RxJS", "REST APIs"],
+          "bullets": [
+            "Built a production Angular dashboard that visualises GitHub-triggered CI/CD workflow runs and real-time job statuses for Honda engineering teams.",
+            "Created 8+ reusable Angular components and RxJS services that connect to the Spring Boot REST APIs.",
+            "Developed the Java and Spring Boot APIs, business logic and database interactions for workflow and job data.",
+            "Reached a client satisfaction score of 4.99/5.00 (CSAT)."
+          ]
+        },
+        {
+          "id": "yaml-editor",
+          "label": "YAML Editor",
+          "status": "passed",
+          "title": "YAML Editor web application",
+          "meta": "Software Engineer · KPIT Technologies, Pune",
+          "tags": ["Spring Boot", "Angular", "TypeScript", "Docker", "Nginx"],
+          "bullets": [
+            "Built a standalone Angular editor to upload, create, modify and validate YAML files, which cut down manual configuration errors.",
+            "Added tag auto-completion and suggestions to speed up writing configuration.",
+            "Added Japanese translation with Angular i18n for Japanese-speaking users.",
+            "Containerised the app with Docker and set up Nginx as a reverse proxy for local development and AWS EC2 deployment."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "name": "Recognition",
+      "when": "At KPIT",
+      "jobs": [
+        {
+          "id": "high-flyer",
+          "label": "High Flyer Award ×3",
+          "status": "passed",
+          "title": "High Flyer Award, three times",
+          "meta": "KPIT Technologies",
+          "tags": ["Honda CI/CD project"],
+          "bullets": [
+            "Recognised three times for outstanding performance and contributions to project delivery."
+          ]
+        },
+        {
+          "id": "comrades",
+          "label": "Comrades Award",
+          "status": "passed",
+          "title": "Comrades Award",
+          "meta": "KPIT Technologies",
+          "tags": ["Collaboration"],
+          "bullets": [
+            "Recognised for cross-team collaboration and knowledge sharing within the engineering division."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Backend", "items": ["Java", "Spring Boot", "REST APIs", "Microservices", "JPA", "Hibernate", "JWT", "Swagger", "Maven"] },
+    { "group": "Frontend", "items": ["Angular", "React", "TypeScript", "JavaScript", "RxJS", "Module Federation", "Vite", "Angular Material", "Bootstrap"] },
+    { "group": "Cloud and DevOps", "items": ["AWS EC2, S3, ECR", "Docker", "Docker Compose", "Nginx", "GitLab CI/CD"] },
+    { "group": "Data and tools", "items": ["MySQL", "PostgreSQL", "SQL", "Git", "Postman", "Linux"] },
+    { "group": "AI developer tools", "items": ["Claude Code", "GitHub Copilot", "Beacon CLI"] }
+  ],
+  "links": [
+    { "label": "Email", "url": "mailto:khodaveabhishek019@gmail.com" }
+  ]
+}
