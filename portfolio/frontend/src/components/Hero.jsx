@@ -14,6 +14,7 @@ export default function Hero({ profile }) {
           <a className="btn btn-primary" href="/api/resume">Download resume</a>
           <a className="btn" href="#contact">Send a message</a>
         </div>
+        <a className="hero-scroll" href="#journey"><span>Scroll to explore</span><span aria-hidden="true">↓</span></a>
       </div>
       <figure className="hero-photo">
         {photoOk ? (

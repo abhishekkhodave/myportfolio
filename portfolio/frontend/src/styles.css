@@ -101,6 +101,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .hero-title { margin-top: 20px; font: 600 1.35rem var(--font-display); }
 .hero-summary { margin-top: 16px; max-width: 52ch; color: var(--muted); }
 .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-scroll {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+  color: var(--muted); font-size: 0.9rem; text-decoration: none;
+}
+.hero-scroll span:last-child { color: var(--accent); font-size: 1.1rem; transition: transform 0.2s ease; }
+.hero-scroll:hover span:last-child { transform: translateY(3px); }
 
 .hero-photo {
   margin: 0; aspect-ratio: 4 / 5; overflow: hidden;
