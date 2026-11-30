@@ -63,9 +63,9 @@ Projects are sorted by `position` (lowest first). Your two Honda/YAML projects a
 
 ## Contact form and email
 
-Messages are always saved in the database. If SMTP is set in `.env`, you also get an email with the visitor's address in Reply-To.
+Messages are always saved in the database. To receive email notifications, copy `.env.example` to `.env` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `NOTIFY_TO`. `SMTP_FROM` is optional and defaults to `SMTP_USER`. With Gmail, turn on 2-step verification and create an App Password for `SMTP_PASSWORD`; do not use your regular account password.
+Without valid SMTP settings, messages are still saved in the database, but no notification email is sent. Restart the backend after changing the environment settings.
 Limits: 2 per minute and 5 per hour per visitor IP, plus a hidden honeypot field for bots.
-For Gmail, turn on 2-step verification and create an App Password for `SMTP_PASSWORD`.
 
 ## Deploy on AWS EC2
 

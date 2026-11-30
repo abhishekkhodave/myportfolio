@@ -41,7 +41,7 @@ export default function App() {
 
   return (
     <>
-      <Header name={profile.name} />
+      <Header name={profile.name} links={profile.links} />
       <main>
         <Hero profile={profile} />
         <Pipeline stages={profile.stages} />

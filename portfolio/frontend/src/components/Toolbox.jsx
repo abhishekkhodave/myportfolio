@@ -1,6 +1,14 @@
+import { useEffect, useRef, useState } from 'react'
+
 export default function Toolbox({ profile }) {
-  const { about, stats, skills, links } = profile
-  const visibleLinks = (links || []).filter((link) => link.url)
+  const { about, stats, skills } = profile
+  const [skillsOpen, setSkillsOpen] = useState(false)
+  const skillsDialog = useRef(null)
+
+  useEffect(() => {
+    const dialog = skillsDialog.current
+    if (skillsOpen && dialog && !dialog.open) dialog.showModal()
+  }, [skillsOpen])
 
   return (
     <section className="section wrap" id="toolbox">
@@ -20,26 +28,41 @@ export default function Toolbox({ profile }) {
           ))}
         </dl>
 
-        {skills.map((group, index) => (
-          <div className={`tile tile-skill${index < 2 ? ' wide' : ''}`} key={group.group}>
-            <h3>{group.group}</h3>
-            <ul className="chips">
-              {group.items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+        <div className="tile tile-skills">
+          <div>
+            <h3>Skills</h3>
+            <p>{skills.length} skill groups across backend, frontend, cloud and data.</p>
           </div>
-        ))}
+          <button className="btn" type="button" onClick={() => setSkillsOpen(true)}>
+            Explore skills
+          </button>
+        </div>
 
-        {visibleLinks.length > 0 && (
-          <div className="tile tile-links">
-            <h3>Elsewhere</h3>
-            <ul>
-              {visibleLinks.map((link) => (
-                <li key={link.label}><a href={link.url}>{link.label}</a></li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
+
+      <dialog
+        className="skills-dialog"
+        ref={skillsDialog}
+        aria-labelledby="skills-dialog-title"
+        onClose={() => setSkillsOpen(false)}
+      >
+        <div className="skills-dialog-header">
+          <h2 id="skills-dialog-title">Skills</h2>
+          <button className="theme-toggle" type="button" onClick={() => skillsDialog.current?.close()}>
+            Close
+          </button>
+        </div>
+        <div className="skills-dialog-content">
+          {skills.map((group) => (
+            <section className="skills-group" key={group.group}>
+              <h3>{group.group}</h3>
+              <ul className="chips">
+                {group.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </dialog>
     </section>
   )
 }

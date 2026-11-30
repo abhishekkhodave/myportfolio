@@ -3,8 +3,8 @@
   "title": "Full Stack Developer",
   "location": "Pune, India",
   "email": "khodaveabhishek019@gmail.com",
-  "summary": "I build Spring Boot microservices and REST APIs, and the Angular and React interfaces that sit on top of them. Three years at KPIT Technologies, most recently shipping a CI/CD dashboard used by Honda engineering teams.",
-  "about": "I like work where a backend service and its screen are designed together: clear APIs, reusable components, and a deployment that is easy to repeat. I containerise with Docker, put Nginx in front, and run on AWS.",
+  "summary": "I build Spring Boot microservices and REST APIs, and the Angular and React interfaces that sit on top of them. Three years at KPIT Technologies, most recently shipping a CI/CD dashboard used by Honda engineering teams. I also have hands-on experience using AI development tools such as Claude Code and GitHub Copilot.",
+  "about": "I like work where a backend service and its screen are designed together: clear APIs, reusable components, and a deployment that is easy to repeat. I containerise with Docker, put Nginx in front, and run on AWS. I also have hands-on experience using AI development tools such as Claude Code and GitHub Copilot in my development workflow.",
   "stats": [
     { "value": "3 years", "label": "full-stack experience" },
     { "value": "4.99 / 5", "label": "client satisfaction on the Honda project" },
@@ -36,31 +36,16 @@
       "when": "Oct 2023 – Present",
       "jobs": [
         {
-          "id": "honda-cicd",
-          "label": "Honda CI/CD Dashboard",
+          "id": "full-stack-developer",
+          "label": "Full Stack Developer",
           "status": "running",
-          "title": "Honda CI/CD Dashboard",
-          "meta": "Software Engineer · KPIT Technologies, Pune",
-          "tags": ["Spring Boot", "Angular", "RxJS", "REST APIs"],
+          "title": "Full Stack Developer",
+          "meta": "KPIT Technologies · Pune · Oct 2023 – Present",
+          "tags": ["Java", "Spring Boot", "Angular", "React", "AWS"],
           "bullets": [
-            "Built a production Angular dashboard that visualises GitHub-triggered CI/CD workflow runs and real-time job statuses for Honda engineering teams.",
-            "Created 8+ reusable Angular components and RxJS services that connect to the Spring Boot REST APIs.",
-            "Developed the Java and Spring Boot APIs, business logic and database interactions for workflow and job data.",
-            "Reached a client satisfaction score of 4.99/5.00 (CSAT)."
-          ]
-        },
-        {
-          "id": "yaml-editor",
-          "label": "YAML Editor",
-          "status": "passed",
-          "title": "YAML Editor web application",
-          "meta": "Software Engineer · KPIT Technologies, Pune",
-          "tags": ["Spring Boot", "Angular", "TypeScript", "Docker", "Nginx"],
-          "bullets": [
-            "Built a standalone Angular editor to upload, create, modify and validate YAML files, which cut down manual configuration errors.",
-            "Added tag auto-completion and suggestions to speed up writing configuration.",
-            "Added Japanese translation with Angular i18n for Japanese-speaking users.",
-            "Containerised the app with Docker and set up Nginx as a reverse proxy for local development and AWS EC2 deployment."
+            "Build and maintain full-stack applications, REST APIs and reusable web interfaces for engineering teams.",
+            "Work across Java and Spring Boot services, Angular and React frontends, databases and cloud deployments.",
+            "Recognised with three High Flyer Awards and a Comrades Award; earned a 4.99/5 client satisfaction score."
           ]
         }
       ]
@@ -103,6 +88,8 @@
     { "group": "AI developer tools", "items": ["Claude Code", "GitHub Copilot", "Beacon CLI"] }
   ],
   "links": [
-    { "label": "Email", "url": "mailto:khodaveabhishek019@gmail.com" }
+    { "label": "Email", "url": "mailto:khodaveabhishek019@gmail.com" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abhishekkhodave" },
+    { "label": "Instagram", "url": "https://www.instagram.com/abhishekkhodave19/" }
   ]
 }

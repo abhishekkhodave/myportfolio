@@ -81,11 +81,18 @@ a { color: var(--accent); text-underline-offset: 3px; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-.brand { font: 700 1.25rem var(--font-display); color: var(--ink); text-decoration: none; }
+.header-inner { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
+.brand { font: 700 1.15rem var(--font-display); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.header-right { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 .nav { display: flex; gap: 20px; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 .nav a:hover { color: var(--ink); }
+.header-socials { display: flex; align-items: center; gap: 12px; }
+.header-social-link { display: grid; place-items: center; width: 28px; height: 28px; color: var(--muted); }
+.header-social-link:hover { color: var(--accent); }
+.header-social-link svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.header-social-link.social-email svg,
+.header-social-link.social-instagram svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
 .theme-toggle {
   border: 1px solid var(--line); background: transparent; color: var(--ink);
   border-radius: 8px; padding: 6px 12px; font: 500 0.875rem var(--font-body); cursor: pointer;
@@ -184,10 +191,19 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .tile-stats { grid-column: span 2; border-radius: 8px; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); display: grid; gap: 14px; }
 .tile-stats dt { font: 700 1.6rem var(--font-display); line-height: 1; }
 .tile-stats dd { font-size: 0.9rem; opacity: 0.85; margin-top: 2px; }
-.tile-skill.wide { grid-column: span 3; }
-.tile-links { grid-column: span 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.tile-links h3 { margin: 0; }
-.tile-links ul { display: flex; gap: 20px; flex-wrap: wrap; }
+.tile-skills { grid-column: span 4; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.tile-skills p { color: var(--muted); }
+
+/* ---------- Skills dialog ---------- */
+.skills-dialog {
+  width: min(680px, calc(100% - 32px)); max-height: min(80vh, 720px); padding: 28px;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+}
+.skills-dialog::backdrop { background: rgb(8 15 24 / 65%); backdrop-filter: blur(3px); }
+.skills-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.skills-dialog-header h2 { font-size: 1.8rem; }
+.skills-dialog-content { display: grid; gap: 24px; margin-top: 24px; }
+.skills-group h3 { margin-bottom: 12px; font-size: 1.1rem; }
 
 /* ---------- Projects ---------- */
 .project-list { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -200,6 +216,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+.contact-content { display: grid; align-content: start; gap: 18px; }
 form { display: grid; gap: 16px; }
 label { display: grid; gap: 6px; font-weight: 500; font-size: 0.95rem; }
 input, textarea {
@@ -219,15 +236,24 @@ form .btn { justify-self: start; }
 /* ---------- Responsive ---------- */
 @media (max-width: 819px) {
   .nav { display: none; }
+  .header-right { gap: 10px; }
+  .header-socials { gap: 8px; }
+  .brand { font-size: 1.05rem; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 40px 24px; }
   .hero-photo { max-width: 320px; }
   .pipeline { grid-template-columns: 1fr; gap: 28px; }
   .stage { border-left: 2px solid var(--line); padding-left: 16px; }
   .stage:not(:last-child)::after { display: none; }
   .bento { grid-template-columns: 1fr; }
-  .tile, .tile-about, .tile-stats, .tile-skill.wide, .tile-links { grid-column: auto; }
+  .tile, .tile-about, .tile-stats, .tile-skills { grid-column: auto; }
+  .tile-skills { align-items: flex-start; flex-direction: column; }
   .project, .contact { grid-template-columns: 1fr; gap: 20px; }
   .section { padding-block: 52px; }
+}
+
+@media (max-width: 420px) {
+  .header-inner { flex-wrap: wrap; row-gap: 8px; }
+  .header-right { width: 100%; justify-content: flex-end; }
 }
 
 /* ---------- Reduced motion ---------- */

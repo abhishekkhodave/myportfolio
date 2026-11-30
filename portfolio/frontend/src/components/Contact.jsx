@@ -37,35 +37,37 @@ export default function Contact({ email }) {
         </p>
       </div>
 
-      <form onSubmit={submit} noValidate={false}>
-        <label>
-          Your name
-          <input value={form.name} onChange={update('name')} required minLength={2} maxLength={80} autoComplete="name" />
-        </label>
-        <label>
-          Your email
-          <input type="email" value={form.email} onChange={update('email')} required autoComplete="email" />
-        </label>
-        <label>
-          Message
-          <textarea value={form.message} onChange={update('message')} required minLength={10} maxLength={2000} rows={6} />
-        </label>
+      <div className="contact-content">
+        <form onSubmit={submit} noValidate={false}>
+          <label>
+            Your name
+            <input value={form.name} onChange={update('name')} required minLength={2} maxLength={80} autoComplete="name" />
+          </label>
+          <label>
+            Your email
+            <input type="email" value={form.email} onChange={update('email')} required autoComplete="email" />
+          </label>
+          <label>
+            Message
+            <textarea value={form.message} onChange={update('message')} required minLength={10} maxLength={2000} rows={6} />
+          </label>
 
-        {/* Honeypot field: hidden from people, filled in by bots. */}
-        <label className="hp" aria-hidden="true">
-          Website
-          <input value={form.website} onChange={update('website')} tabIndex={-1} autoComplete="off" />
-        </label>
+          {/* Honeypot field: hidden from people, filled in by bots. */}
+          <label className="hp" aria-hidden="true">
+            Website
+            <input value={form.website} onChange={update('website')} tabIndex={-1} autoComplete="off" />
+          </label>
 
-        <button className="btn btn-primary" disabled={state.status === 'sending'}>
-          {state.status === 'sending' ? 'Sending…' : 'Send message'}
-        </button>
+          <button className="btn btn-primary" disabled={state.status === 'sending'}>
+            {state.status === 'sending' ? 'Sending…' : 'Send message'}
+          </button>
 
-        <p className={`form-status ${state.status}`} role="status">
-          {state.status === 'sent' && 'Message sent. I will get back to you soon.'}
-          {state.status === 'error' && state.error}
-        </p>
-      </form>
+          <p className={`form-status ${state.status}`} role="status">
+            {state.status === 'sent' && 'Message sent. I will get back to you soon.'}
+            {state.status === 'error' && state.error}
+          </p>
+        </form>
+      </div>
     </section>
   )
 }
