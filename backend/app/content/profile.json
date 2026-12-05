@@ -1,0 +1,99 @@
+{
+  "name": "Abhishek Khodave",
+  "title": "Full Stack Developer",
+  "location": "Pune, India",
+  "email": "khodaveabhishek019@gmail.com",
+  "summary": "I build Spring Boot microservices and REST APIs, and the Angular and React interfaces that sit on top of them. Three years at KPIT Technologies, most recently shipping a CI/CD dashboard used by Honda engineering teams. I also have hands-on experience using AI development tools such as Claude Code and GitHub Copilot.",
+  "about": "I like work where a backend service and its screen are designed together: clear APIs, reusable components, and a deployment that is easy to repeat. I containerise with Docker, put Nginx in front, and run on AWS. I also have hands-on experience using AI development tools such as Claude Code and GitHub Copilot in my development workflow.",
+  "bio_long": [
+    "AI-assisted development is where I spend a growing share of my energy. Claude Code, GitHub Copilot and the Beacon CLI are now a core part of how I design, write and ship code — I use them to move faster through boilerplate and investigation so I can spend my own attention on the architecture and API design decisions that actually need it. Learning to direct these tools well, not just use them, has become one of the most valuable skills I've built.",
+    "That same instinct for picking up new tools quickly and applying them well is what earned three High Flyer Awards and a Comrades Award internally, and a 4.99/5 client satisfaction score on the project itself — and it's what keeps me excited to take on whatever comes next."
+  ],
+  "stats": [
+    { "value": "3 years", "label": "full-stack experience" },
+    { "value": "4.99 / 5", "label": "client satisfaction on the Honda project" },
+    { "value": "8.71", "label": "CGPA, B.E. Information Technology" }
+  ],
+  "stages": [
+    {
+      "id": "education",
+      "name": "Education",
+      "when": "2019 – 2023",
+      "jobs": [
+        {
+          "id": "be-it",
+          "label": "B.E. Information Technology",
+          "status": "passed",
+          "title": "B.E. in Information Technology",
+          "meta": "SVMP's College of Engineering, Pune · Savitribai Phule Pune University · 2019 – 2023",
+          "tags": ["CGPA 8.71"],
+          "bullets": [
+            "Completed the degree with a CGPA of 8.71.",
+            "Built the Java, web and database foundations that my professional work started from."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpit",
+      "name": "KPIT Technologies",
+      "when": "Oct 2023 – Present",
+      "jobs": [
+        {
+          "id": "full-stack-developer",
+          "label": "Full Stack Developer",
+          "status": "running",
+          "title": "Full Stack Developer",
+          "meta": "KPIT Technologies · Pune · Oct 2023 – Present",
+          "tags": ["Java", "Spring Boot", "Angular", "React", "AWS"],
+          "bullets": [
+            "Build and maintain full-stack applications, REST APIs and reusable web interfaces for engineering teams.",
+            "Work across Java and Spring Boot services, Angular and React frontends, databases and cloud deployments.",
+            "Recognised with three High Flyer Awards and a Comrades Award; earned a 4.99/5 client satisfaction score."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recognition",
+      "name": "Recognition",
+      "when": "At KPIT",
+      "jobs": [
+        {
+          "id": "high-flyer",
+          "label": "High Flyer Award ×3",
+          "status": "passed",
+          "title": "High Flyer Award, three times",
+          "meta": "KPIT Technologies",
+          "tags": ["Honda CI/CD project"],
+          "bullets": [
+            "Recognised three times for outstanding performance and contributions to project delivery."
+          ]
+        },
+        {
+          "id": "comrades",
+          "label": "Comrades Award",
+          "status": "passed",
+          "title": "Comrades Award",
+          "meta": "KPIT Technologies",
+          "tags": ["Collaboration"],
+          "bullets": [
+            "Recognised for cross-team collaboration and knowledge sharing within the engineering division."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Backend", "items": ["Java", "Spring Boot", "REST APIs", "Microservices", "JPA", "Hibernate", "JWT", "Swagger", "Maven"] },
+    { "group": "Frontend", "items": ["Angular", "React", "TypeScript", "JavaScript", "RxJS", "Module Federation", "Vite", "Angular Material", "Bootstrap"] },
+    { "group": "Cloud and DevOps", "items": ["AWS EC2, S3, ECR", "Docker", "Docker Compose", "Nginx", "GitLab CI/CD"] },
+    { "group": "Data and tools", "items": ["MySQL", "PostgreSQL", "SQL", "Git", "Postman", "Linux"] },
+    { "group": "AI developer tools", "items": ["Claude Code", "GitHub Copilot", "Beacon CLI"] }
+  ],
+  "links": [
+    { "label": "Email", "url": "mailto:khodaveabhishek019@gmail.com" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abhishekkhodave" },
+    { "label": "Instagram", "url": "https://www.instagram.com/abhishekkhodave19/" }
+  ]
+}

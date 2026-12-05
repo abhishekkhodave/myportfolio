@@ -1,0 +1,448 @@
+/* ---------- Tokens ---------- */
+:root {
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Dark is the default theme (and what loads before JS/localStorage are
+     read — see index.html's pre-paint script) — every section (Intro/
+     About included) shares these tokens instead of only the pill nav and
+     hero, same as before. [data-theme="light"] below overrides the same
+     names, so no component below needs to know which theme is active. */
+  --bg: #0a0e16;
+  --surface: #121826;
+  --surface-2: #1a2232;
+  --ink: #f3f5f8;
+  --muted: #9aa7b8;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #6c9bff;
+  --accent-ink: #0a0e16;
+  --pass: #43d18a;
+  --run: #f2b544;
+  color-scheme: dark;
+
+  /* Aliases kept so Intro/About/nav components (written against these
+     names) and the rest of the site read from the same palette above. */
+  --intro-bg: var(--bg);
+  --intro-surface: var(--surface);
+  --intro-ink: var(--ink);
+  --intro-muted: var(--muted);
+  --intro-line: var(--line);
+  --intro-accent: var(--accent);
+  --nav-bg: rgba(10, 14, 22, 0.72);
+  --nav-ink: var(--ink);
+  --nav-muted: var(--muted);
+  --nav-line: var(--line);
+  --nav-accent-soft: rgba(108, 155, 255, 0.22);
+}
+
+/* Light theme — same token names, swapped values, so every component
+   (Intro/About/Pipeline/Toolbox/Projects/Contact) repaints automatically
+   without any per-component light-mode logic. Set on <html data-theme>
+   by index.html's pre-paint script and kept in sync by useTheme. */
+[data-theme='light'] {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --ink: #141a26;
+  --muted: #5b6676;
+  --line: rgba(20, 26, 38, 0.12);
+  --accent: #3366e6;
+  --accent-ink: #ffffff;
+  --pass: #1f9d63;
+  --run: #b5790a;
+  color-scheme: light;
+
+  --intro-bg: var(--bg);
+  --intro-surface: var(--surface);
+  --intro-ink: var(--ink);
+  --intro-muted: var(--muted);
+  --intro-line: var(--line);
+  --intro-accent: var(--accent);
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --nav-ink: var(--ink);
+  --nav-muted: var(--muted);
+  --nav-line: var(--line);
+  --nav-accent-soft: rgba(51, 102, 230, 0.14);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+ul, dl, dd { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1080px; margin-inline: auto; padding-inline: 24px; }
+.section { padding-block: 72px; }
+.section h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.section-note { color: var(--muted); max-width: 60ch; margin-top: 12px; }
+.empty { color: var(--muted); margin-top: 20px; }
+
+/* Subtle alternating tint between the stacked sections below the hero
+   (Toolbox sits on --surface, Pipeline/Projects/Contact stay on --bg) —
+   just enough to separate them on scroll without a hard border or a
+   second hero-style treatment. */
+.section-alt { background: var(--surface); }
+
+.status-screen { min-height: 100vh; display: grid; place-content: center; gap: 16px; text-align: center; color: var(--muted); }
+
+/* ---------- Buttons and chips ---------- */
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 1rem var(--font-body); text-decoration: none; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li {
+  padding: 3px 10px; border-radius: 999px; background: var(--surface-2);
+  font-size: 0.875rem; color: var(--ink);
+}
+
+/* ---------- Pill nav (Intro/About) ---------- */
+.pill-nav {
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 20;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: 999px;
+  background: var(--nav-bg); border: 1px solid var(--nav-line);
+  backdrop-filter: blur(10px);
+}
+.pill-nav ul { display: flex; align-items: center; gap: 2px; }
+.pill-nav a {
+  display: inline-block; padding: 8px 16px; border-radius: 999px;
+  color: var(--nav-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.pill-nav a:hover { color: var(--nav-ink); }
+.pill-nav a.is-active { background: var(--nav-accent-soft); color: var(--nav-ink); }
+
+.theme-toggle {
+  position: relative; display: grid; place-items: center; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--nav-line);
+  background: transparent; cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover { background: var(--nav-accent-soft); border-color: var(--intro-accent); }
+.theme-toggle svg {
+  grid-area: 1 / 1; width: 18px; height: 18px;
+  fill: none; stroke: var(--nav-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Dark theme shows the sun (click it to go light); light theme shows the
+   moon (click it to go dark) — the icon always depicts the theme you are
+   about to switch TO, same convention browsers/OS toggles use. Both are
+   always in the DOM and cross-fade + rotate between each other instead of
+   one being inserted/removed, so there is no re-layout flash on toggle. */
+[data-theme='dark'] .theme-toggle .icon-moon,
+[data-theme='light'] .theme-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+[data-theme='dark'] .theme-toggle .icon-sun,
+[data-theme='light'] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* ---------- Intro page ---------- */
+.intro {
+  position: relative; overflow: hidden; min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--intro-bg); color: var(--intro-ink);
+  padding-block: 120px 72px;
+}
+.network-graphic {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0.5; pointer-events: none;
+}
+.network-graphic line { stroke: var(--intro-line); stroke-width: 0.15; }
+.network-graphic circle { fill: var(--intro-muted); }
+
+.intro-content { position: relative; z-index: 1; max-width: 1080px; width: 100%; }
+
+.intro-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+
+/* Same photo treatment as About's .about-photo, on the right of the hero
+   instead of centered above the headline. */
+.intro-photo {
+  margin: 0; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 24px 24px 24px 96px; background: var(--intro-surface);
+  border: 1px solid var(--intro-line);
+}
+.intro-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.intro-photo .photo-fallback {
+  width: 100%; height: 100%; display: grid; place-content: center;
+  font: 700 4rem var(--font-display); color: var(--intro-accent);
+}
+
+.intro-eyebrow {
+  font: 500 0.875rem var(--font-mono); color: var(--intro-muted);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 18px;
+}
+.intro-headline {
+  /* Scales down with viewport width so "Hi, I am <full name> 👋" stays on
+     one line instead of wrapping like a stacked multi-line hero title. */
+  font-size: clamp(1.5rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+  color: var(--intro-ink); white-space: nowrap;
+}
+.intro-name { color: var(--intro-accent); font-style: italic; }
+.intro-title { margin-top: 18px; font: 600 1.3rem var(--font-display); color: var(--intro-ink); }
+.intro-summary { margin-top: 16px; max-width: 58ch; color: var(--intro-muted); }
+.intro-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.intro .btn {
+  border-color: var(--intro-line); background: var(--intro-surface); color: var(--intro-ink);
+}
+.intro .btn:hover { border-color: var(--intro-accent); }
+.intro .btn-primary { background: var(--intro-accent); border-color: var(--intro-accent); color: var(--accent-ink); }
+.intro .btn-ghost { background: transparent; }
+
+.intro-socials { margin-top: 32px; display: flex; align-items: center; gap: 14px; }
+.intro-social-link { display: grid; place-items: center; width: 30px; height: 30px; color: var(--intro-muted); }
+.intro-social-link:hover { color: var(--intro-accent); }
+.intro-social-link svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.intro-social-link.social-email svg,
+.intro-social-link.social-instagram svg { fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.intro-text > *, .intro-photo { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.intro-text > :nth-child(2) { animation-delay: 0.1s; }
+.intro-text > :nth-child(3) { animation-delay: 0.2s; }
+.intro-text > :nth-child(4) { animation-delay: 0.3s; }
+.intro-text > :nth-child(5) { animation-delay: 0.4s; }
+.intro-photo { animation-delay: 0.25s; }
+
+/* ---------- About page ---------- */
+.about-page { position: relative; min-height: 100vh; background: var(--intro-bg); color: var(--intro-ink); }
+.network-graphic-about { opacity: 0.3; }
+.about { position: relative; z-index: 1; padding-block: 140px 80px; }
+
+/* Same on-arrival rise as Intro's own hero content, so routing to /about
+   isn't a hard cut from an animated page to a static one. Runs once on
+   mount (About is a single route, never re-entered without a fresh
+   navigation), same as Intro's own entrance. */
+.about-back, .about-headline, .about-photo, .about-copy > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.about-headline { animation-delay: 0.05s; }
+.about-photo { animation-delay: 0.15s; }
+.about-copy > :nth-child(1) { animation-delay: 0.2s; }
+.about-copy > :nth-child(2) { animation-delay: 0.28s; }
+.about-copy > :nth-child(3) { animation-delay: 0.36s; }
+.about-copy > :nth-child(4) { animation-delay: 0.44s; }
+.about-back {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--intro-muted);
+  text-decoration: none; font-size: 0.9rem;
+}
+.about-back:hover { color: var(--intro-accent); }
+.about-headline {
+  margin-top: 20px; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700;
+  letter-spacing: -0.03em; color: var(--intro-ink);
+}
+.about-grid { margin-top: 48px; display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+
+.about-photo {
+  margin: 0; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 24px 24px 24px 96px; background: var(--intro-surface);
+  border: 1px solid var(--intro-line);
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-fallback {
+  width: 100%; height: 100%; display: grid; place-content: center;
+  font: 700 4rem var(--font-display); color: var(--intro-accent);
+}
+
+.about-copy { color: var(--intro-muted); }
+.about-lede { font-size: 1.2rem; color: var(--intro-ink); max-width: 64ch; }
+.about-copy p + p { margin-top: 16px; max-width: 64ch; }
+
+.about-skills { margin-top: 36px; display: grid; gap: 20px; }
+.about-skill-group h3 { font-size: 1rem; color: var(--intro-ink); margin-bottom: 10px; }
+.about-skill-group .chips li { background: var(--intro-surface); color: var(--intro-ink); border: 1px solid var(--intro-line); }
+
+.about-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.about .btn { border-color: var(--intro-line); background: var(--intro-surface); color: var(--intro-ink); }
+.about .btn:hover { border-color: var(--intro-accent); }
+.about .btn-primary { background: var(--intro-accent); border-color: var(--intro-accent); color: var(--accent-ink); }
+.about .btn-ghost { background: transparent; }
+
+/* ---------- Career pipeline ---------- */
+.pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 40px; }
+.stage { position: relative; }
+.stage-name { font-size: 1.15rem; display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.stage-when { font: 400 0.875rem var(--font-mono); color: var(--muted); letter-spacing: 0; }
+.jobs { display: grid; gap: 10px; }
+
+/* Connector between stages; fills in when the pipeline starts running. */
+.stage:not(:last-child)::after {
+  content: ''; position: absolute; top: 22px; left: calc(100% + 8px); width: 40px; height: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left / 0% 100%, var(--line);
+}
+.is-running .stage:not(:last-child)::after {
+  background-size: 100% 100%;
+  transition: background-size 0.5s ease calc(var(--i) * 0.6s + 0.5s);
+}
+
+.job {
+  width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  padding: 10px 14px; text-align: left; cursor: pointer;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; font: 500 0.975rem var(--font-body);
+  opacity: 0.45; transition: opacity 0.4s ease calc(var(--i) * 0.6s), border-color 0.2s;
+}
+.is-running .job { opacity: 1; }
+.job:hover { border-color: var(--accent); }
+.job.is-selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.job-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background 0.3s ease calc(var(--i) * 0.6s + 0.2s); }
+.is-running .status-passed .job-dot { background: var(--pass); }
+.is-running .status-running .job-dot { background: var(--run); animation: pulse 1.6s ease-in-out infinite; }
+.job-status { font: 400 0.8rem var(--font-mono); color: var(--muted); }
+.status-passed .job-status { color: var(--pass); }
+.status-running .job-status { color: var(--run); }
+
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--run) 25%, transparent); } }
+
+.job-detail {
+  margin-top: 36px; padding: 28px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; animation: rise 0.35s ease both;
+}
+.job-detail h3 { font-size: 1.5rem; }
+.job-meta { margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
+.job-detail .chips { margin-top: 16px; }
+.job-bullets { margin-top: 18px; display: grid; gap: 10px; max-width: 72ch; }
+.job-bullets li { padding-left: 18px; position: relative; }
+.job-bullets li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 7px; height: 2px; background: var(--accent); }
+
+/* ---------- Toolbox (bento) ---------- */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 32px; }
+/* Same scroll-reveal language as Pipeline's own is-running state
+   (opacity + rise, staggered per tile) — Toolbox sits on --surface so
+   its tiles use a slightly higher contrast background per tile already;
+   this only adds the arrival motion, nothing else changes. */
+.bento .tile { opacity: 0; transform: translateY(16px); }
+.bento.is-revealed .tile {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bento.is-revealed .tile:nth-child(2) { animation-delay: 0.1s; }
+.bento.is-revealed .tile:nth-child(3) { animation-delay: 0.2s; }
+.tile { grid-column: span 2; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.tile h3 { font-size: 1.1rem; margin-bottom: 14px; }
+.tile .chips li { background: var(--surface-2); }
+
+.tile-about { grid-column: span 4; border-radius: 28px; padding: 28px; }
+.tile-about p { color: var(--muted); max-width: 56ch; }
+.tile-stats { grid-column: span 2; border-radius: 8px; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); display: grid; gap: 14px; }
+.tile-stats dt { font: 700 1.6rem var(--font-display); line-height: 1; }
+.tile-stats dd { font-size: 0.9rem; opacity: 0.85; margin-top: 2px; }
+.tile-skills { grid-column: span 4; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.tile-skills p { color: var(--muted); }
+
+/* ---------- Skills dialog ---------- */
+.skills-dialog {
+  width: min(680px, calc(100% - 32px)); max-height: min(80vh, 720px); padding: 28px;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+}
+.skills-dialog::backdrop { background: rgb(8 15 24 / 65%); backdrop-filter: blur(3px); }
+.skills-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.skills-dialog-header h2 { font-size: 1.8rem; }
+.dialog-close {
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink); font: 500 0.9rem var(--font-body); cursor: pointer;
+}
+.dialog-close:hover { border-color: var(--accent); }
+.skills-dialog-content { display: grid; gap: 24px; margin-top: 24px; }
+.skills-group h3 { margin-bottom: 12px; font-size: 1.1rem; }
+
+/* ---------- Projects ---------- */
+.project-list { margin-top: 28px; border-top: 1px solid var(--line); }
+.project-list .project { opacity: 0; transform: translateY(16px); }
+.project-list.is-revealed .project {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.project-list.is-revealed .project:nth-child(2) { animation-delay: 0.1s; }
+.project-list.is-revealed .project:nth-child(3) { animation-delay: 0.2s; }
+.project-list.is-revealed .project:nth-child(4) { animation-delay: 0.3s; }
+.project-list.is-revealed .project:nth-child(n+5) { animation-delay: 0.4s; }
+.project { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+.project h3 { font-size: 1.35rem; margin-bottom: 8px; }
+.project p { color: var(--muted); max-width: 60ch; }
+.project-side { display: grid; gap: 14px; align-content: start; }
+.project-links { display: flex; gap: 18px; }
+.project-links a { font-weight: 500; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+.contact-content { display: grid; align-content: start; gap: 18px; opacity: 0; transform: translateY(16px); }
+.contact-content.is-revealed { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: 0.95rem; }
+input, textarea {
+  width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: 400 1rem var(--font-body);
+}
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+textarea { resize: vertical; min-height: 140px; }
+form .btn { justify-self: start; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { min-height: 1.6em; font-size: 0.95rem; }
+.form-status.sent { color: var(--pass); }
+.form-status.error { color: var(--run); }
+
+.footer { padding-block: 32px 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 819px) {
+  .pipeline { grid-template-columns: 1fr; gap: 28px; }
+  .stage { border-left: 2px solid var(--line); padding-left: 16px; }
+  .stage:not(:last-child)::after { display: none; }
+  .bento { grid-template-columns: 1fr; }
+  .tile, .tile-about, .tile-stats, .tile-skills { grid-column: auto; }
+  .tile-skills { align-items: flex-start; flex-direction: column; }
+  .project, .contact { grid-template-columns: 1fr; gap: 20px; }
+  .section { padding-block: 52px; }
+
+  .pill-nav { top: 12px; max-width: calc(100% - 24px); overflow-x: auto; }
+  .pill-nav ul { flex-wrap: nowrap; }
+  .intro { padding-block: 96px 56px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+  .intro-grid .intro-photo { order: -1; max-width: 240px; margin-inline: auto; }
+  .intro-headline { white-space: normal; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 220px; }
+}
+
+@media (max-width: 480px) {
+  .pill-nav a { padding: 8px 11px; font-size: 0.8rem; }
+}
+
+@media (max-width: 360px) {
+  /* Below this, even the clamped min font cannot keep the full name on
+     one line without overflowing the viewport — wrap rather than clip. */
+  .intro-headline { white-space: normal; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .job { opacity: 1; }
+  .stage:not(:last-child)::after { background-size: 100% 100%; }
+  .status-passed .job-dot { background: var(--pass); }
+  .status-running .job-dot { background: var(--run); }
+  /* These rely on their own animation to reach opacity:1/translateY(0) —
+     with animation disabled above they would otherwise stay invisible. */
+  .bento .tile, .project-list .project, .contact-content {
+    opacity: 1; transform: none;
+  }
+}

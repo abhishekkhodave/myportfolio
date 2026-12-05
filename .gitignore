@@ -1,0 +1,30 @@
+# Local secrets/configuration. Keep the safe template in version control.
+.env
+.env.*
+!.env.example
+
+# JavaScript dependencies and build output.
+node_modules/
+dist/
+
+# Python virtual environments, bytecode, and test/lint caches.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime database and uploaded photos.
+/backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local tooling and operating-system files.
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+*.coverage
+coverage.xml

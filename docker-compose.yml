@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/portfolio.db
+      CORS_ORIGINS: ""
+    volumes:
+      - portfolio-data:/data                       # messages, projects, uploaded photos live here
+      - ./backend/app/content:/app/app/content:ro  # profile.json, resume.pdf, fallback profile photo
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        VITE_PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost}
+    depends_on:
+      - backend
+    env_file: .env   # must set ADMIN_BASIC_USER / ADMIN_BASIC_PASSWORD
+    ports:
+      - "8081:80"    # separate port from the public site (80) — put a
+                     # firewall rule or reverse-proxy in front of this one
+                     # if it should not be reachable from the open internet
+    restart: unless-stopped
+
+volumes:
+  portfolio-data:
