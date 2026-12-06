@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { apiUrl } from '../api'
 import NetworkGraphic from './NetworkGraphic'
-import { SOCIAL_ICONS, SOCIAL_LABELS } from './SocialIcons'
+import { socialIconForLink } from './SocialIcons'
 
 /** Intro page — ported from the template's network-graphic hero. Keeps
  *  the real profile content (name/title/summary) rather than the
@@ -32,19 +32,23 @@ export default function Hero({ profile }) {
             </div>
             {socialLinks.length > 0 && (
               <nav className="intro-socials" aria-label="Contact and social profiles">
-                {socialLinks.map((link) => (
-                  <a
-                    className={`intro-social-link${SOCIAL_LABELS.includes(link.label) ? ` social-${link.label.toLowerCase()}` : ' intro-social-text'}`}
-                    href={link.url.trim()}
-                    key={`${link.label}-${link.url}`}
-                    aria-label={link.label}
-                    title={link.label}
-                    target={/^https?:\/\//i.test(link.url.trim()) ? '_blank' : undefined}
-                    rel={/^https?:\/\//i.test(link.url.trim()) ? 'noopener noreferrer' : undefined}
-                  >
-                    {SOCIAL_ICONS[link.label] || link.label}
-                  </a>
-                ))}
+                {socialLinks.map((link) => {
+                  const socialIcon = socialIconForLink(link)
+                  const external = /^https?:\/\//i.test(link.url.trim())
+                  return (
+                    <a
+                      className={`intro-social-link${socialIcon ? ` social-${socialIcon.name}` : ' intro-social-text'}`}
+                      href={link.url.trim()}
+                      key={`${link.label}-${link.url}`}
+                      aria-label={link.label}
+                      title={link.label}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                    >
+                      {socialIcon?.icon || link.label}
+                    </a>
+                  )
+                })}
               </nav>
             )}
           </div>
