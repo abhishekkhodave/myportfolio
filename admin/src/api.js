@@ -1,4 +1,7 @@
 const TOKEN_KEY = 'admin_token'
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+
+const apiUrl = (path) => `${API_BASE_URL}/api${path}`
 
 export const getToken = () => {
   try { return localStorage.getItem(TOKEN_KEY) || '' } catch { return '' }
@@ -17,7 +20,7 @@ async function request(path, options = {}) {
   // 'application/json' but FormData bodies get nothing and the browser
   // fills it in.
   const isFormData = options.body instanceof FormData
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(apiUrl(path), {
     ...options,
     headers: {
       ...(options.body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
@@ -86,7 +89,7 @@ export const deletePhoto = (id) => request(`/admin/photos/${id}`, { method: 'DEL
 // fetches the bytes through `request`'s auth and hands back a blob: URL
 // the <img> tag can use directly.
 export const photoThumbUrl = async (id) => {
-  const res = await fetch(`/api/admin/photos/${id}/file`, { headers: { 'X-Admin-Token': getToken() } })
+  const res = await fetch(apiUrl(`/admin/photos/${id}/file`), { headers: { 'X-Admin-Token': getToken() } })
   if (!res.ok) throw new Error('Could not load photo')
   const blob = await res.blob()
   return URL.createObjectURL(blob)

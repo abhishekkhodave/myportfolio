@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { apiUrl } from '../api'
 import NetworkGraphic from './NetworkGraphic'
 import { SOCIAL_ICONS, SOCIAL_LABELS } from './SocialIcons'
 
@@ -23,7 +24,7 @@ export default function Hero({ profile }) {
             <p className="intro-title">{profile.title}</p>
             <p className="intro-summary">{profile.summary}</p>
             <div className="intro-actions">
-              <a className="btn btn-primary" href="/api/resume">Download resume</a>
+              <a className="btn btn-primary" href={apiUrl('/resume')}>Download resume</a>
               <a className="btn btn-ghost" href="#contact">Send a message</a>
             </div>
             {socialLinks.length > 0 && (
@@ -48,7 +49,7 @@ export default function Hero({ profile }) {
           <figure className="intro-photo">
             {photoOk ? (
               <img
-                src="/api/profile/photo/hero"
+                src={apiUrl('/profile/photo/hero')}
                 alt={`Portrait of ${profile.name}`}
                 onError={() => setPhotoOk(false)}
               />

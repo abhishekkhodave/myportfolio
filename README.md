@@ -56,6 +56,33 @@ Open the public site at http://localhost:5173 and the admin app at http://localh
 Sign in to the admin app with the `ADMIN_TOKEN` set in the backend terminal. API docs are at
 http://localhost:8000/api/docs.
 
+## Deploy the public frontend on Render
+
+Create a Render Static Site connected to this repository and branch. Set the root directory to
+`frontend`, the build command to `npm ci && npm run build`, and the publish directory to `dist`.
+Add this environment variable to the Static Site (replace the value if your backend URL changes):
+
+```text
+VITE_API_BASE_URL=https://myportfolio-mr38.onrender.com
+```
+
+In the backend's Render environment settings, set `CORS_ORIGINS` to the frontend's exact Render
+origin, for example `https://abhishek-khodave-portfolio.onrender.com`.
+
+To deploy the admin app, create a second Render Static Site with root directory `admin`, build
+command `npm ci && npm run build`, and publish directory `dist`. Set these build environment
+variables, using the actual public-site URL Render assigned:
+
+```text
+VITE_API_BASE_URL=https://myportfolio-mr38.onrender.com
+VITE_PUBLIC_SITE_URL=https://abhishek-khodave-portfolio.onrender.com
+```
+
+Set `CORS_ORIGINS` on the backend to both exact site origins, separated by a comma. Keep
+`ADMIN_TOKEN` only in the backend's environment settings; never set it as a `VITE_` variable. The
+admin API requires this token, but a Static Site does not use the additional Nginx Basic Auth gate
+configured by Docker Compose.
+
 ## Add projects later (admin routes)
 
 Send your token in the `X-Admin-Token` header.

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { apiUrl } from '../api'
 import NetworkGraphic from './NetworkGraphic'
 import PillNav from './PillNav'
 
@@ -29,7 +30,7 @@ export default function AboutPage({ profile }) {
           <figure className="about-photo">
             {photoOk ? (
               <img
-                src="/api/profile/photo/about"
+                src={apiUrl('/profile/photo/about')}
                 alt={`Portrait of ${profile.name}`}
                 onError={() => setPhotoOk(false)}
               />
@@ -57,7 +58,7 @@ export default function AboutPage({ profile }) {
             </div>
 
             <div className="about-actions">
-              <a className="btn btn-primary" href="/api/resume">Download resume</a>
+              <a className="btn btn-primary" href={apiUrl('/resume')}>Download resume</a>
               <a className="btn btn-ghost" href="/#contact">Send a message</a>
             </div>
           </div>
