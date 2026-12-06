@@ -17,13 +17,13 @@ from .seed import seed_profile_from_json, seed_projects
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
-        seed_projects(db)
         seed_profile_from_json(db)
+        seed_projects(db)
     yield
 
 
 app = FastAPI(
-    title="Abhishek Khodave - Portfolio API",
+    title="Suraj Zagade - Portfolio API",
     docs_url="/api/docs",
     redoc_url=None,
     openapi_url="/api/openapi.json",

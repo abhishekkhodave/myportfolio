@@ -15,7 +15,7 @@ docker-compose.yml
 | File | What it does |
 | --- | --- |
 | `profile.json` | All text on the site: summary, career pipeline, skills, stats, links |
-| `resume.pdf` | Served by the Download resume button |
+| `resume.pdf` | Bundled fallback served by the Download resume button until replaced in Admin |
 | `profile.jpg` | **Add your photo here** (`.jpg`, `.jpeg`, `.png` or `.webp`, named `profile`). Until then the site shows your initials. |
 
 Edit `profile.json`, save, and refresh. With Docker the folder is mounted read-only, so no rebuild is needed.
@@ -67,7 +67,11 @@ VITE_API_BASE_URL=https://myportfolio-mr38.onrender.com
 ```
 
 In the backend's Render environment settings, set `CORS_ORIGINS` to the frontend's exact Render
-origin, for example `https://abhishek-khodave-portfolio.onrender.com`.
+origins (no trailing slashes), for example:
+
+```text
+CORS_ORIGINS=https://suraj-zagade-portfolio.onrender.com,https://suraj-zagade-admin.onrender.com
+```
 
 To deploy the admin app, create a second Render Static Site with root directory `admin`, build
 command `npm ci && npm run build`, and publish directory `dist`. Set these build environment
@@ -75,13 +79,25 @@ variables, using the actual public-site URL Render assigned:
 
 ```text
 VITE_API_BASE_URL=https://myportfolio-mr38.onrender.com
-VITE_PUBLIC_SITE_URL=https://abhishek-khodave-portfolio.onrender.com
+VITE_PUBLIC_SITE_URL=https://suraj-zagade-portfolio.onrender.com
 ```
 
 Set `CORS_ORIGINS` on the backend to both exact site origins, separated by a comma. Keep
 `ADMIN_TOKEN` only in the backend's environment settings; never set it as a `VITE_` variable. The
 admin API requires this token, but a Static Site does not use the additional Nginx Basic Auth gate
 configured by Docker Compose.
+
+In Admin → Resume, upload a PDF (up to 10 MB) to replace the current downloadable resume. The
+backend writes it to `RESUME_PATH` and serves that file from `/api/resume`; the bundled
+`backend/app/content/resume.pdf` remains the fallback. Docker Compose stores uploads in its
+persistent `portfolio-data` volume. For Render, set `RESUME_PATH` to a file on a persistent disk
+(for example `/var/data/resume.pdf`, with the disk mounted at `/var/data`) if uploads must survive
+service restarts and redeploys. Without persistent storage, runtime uploads can be lost.
+
+On the first backend startup with the previous `Abhishek Khodave` profile still in the database,
+the backend replaces the profile, skills, stats, career timeline, and starter project with the new
+resume content while preserving contact messages. Existing uploaded photos are kept but
+deactivated; upload Suraj's photo through the admin app when it is ready.
 
 ## Add projects later (admin routes)
 
@@ -99,7 +115,8 @@ curl -X DELETE https://YOUR_DOMAIN/api/admin/projects/3 -H "X-Admin-Token: $ADMI
 curl https://YOUR_DOMAIN/api/admin/messages -H "X-Admin-Token: $ADMIN_TOKEN"
 ```
 
-Projects are sorted by `position` (lowest first). Your two Honda/YAML projects are added on first start only; delete or edit them freely.
+Projects are sorted by `position` (lowest first). The resume-based order-processing project is
+added on first start only; edit or delete it through the admin app.
 
 ## Contact form and email
 

@@ -8,6 +8,7 @@ const ITEMS = [
   { to: '/career', label: 'Career' },
   { to: '/projects', label: 'Projects' },
   { to: '/messages', label: 'Messages' },
+  { to: '/resume', label: 'Resume' },
 ]
 
 // Public site's own URL — set VITE_PUBLIC_SITE_URL at build time if it

@@ -31,6 +31,7 @@ router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(requir
 PHOTO_SLOTS = ("hero", "about")
 ALLOWED_PHOTO_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
+MAX_RESUME_BYTES = 10 * 1024 * 1024
 
 
 def _get_or_404(db: Session, model, row_id: int, label: str):
@@ -321,3 +322,24 @@ def delete_photo(photo_id: int, db: Session = Depends(get_db)):
     db.delete(photo)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/resume")
+async def upload_resume(file: UploadFile = File(...)):
+    if not file.filename or not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Upload a PDF file")
+
+    body = await file.read(MAX_RESUME_BYTES + 1)
+    if len(body) > MAX_RESUME_BYTES:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Resume must be 10 MB or smaller")
+    if not body.startswith(b"%PDF-"):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "The uploaded file is not a valid PDF")
+
+    temporary_path = settings.resume_path.with_name(f".{uuid.uuid4().hex}.tmp")
+    try:
+        temporary_path.write_bytes(body)
+        temporary_path.replace(settings.resume_path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+    return {"message": "Resume replaced successfully"}

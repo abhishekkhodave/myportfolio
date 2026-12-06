@@ -16,7 +16,7 @@ PHOTO_SLOTS = ("hero", "about")
 # Fallback static file (the original single-photo setup), used for a slot
 # only until that slot gets its own upload through the admin app.
 FALLBACK_PHOTO_NAMES = ("profile.jpg", "profile.jpeg", "profile.png", "profile.webp")
-RESUME_FILENAME = "Abhishek_Khodave_Resume.pdf"
+RESUME_FILENAME = "Suraj_Zagade_Resume.pdf"
 
 
 def _fallback_photo_path():
@@ -103,20 +103,34 @@ def profile_photo(slot: str, db: Session = Depends(get_db)):
     if photo is not None:
         path = settings.photos_dir / photo.filename
         if path.is_file():
-            return FileResponse(path, media_type=photo.content_type)
+            return FileResponse(
+                path,
+                media_type=photo.content_type,
+                headers={"Cache-Control": "no-store"},
+            )
 
     # Falls back to the original hand-placed file until this slot gets
     # its own upload through the admin app.
     path = _fallback_photo_path()
     if path is None:
         raise HTTPException(404, "No profile photo found")
-    return FileResponse(path, media_type=mimetypes.guess_type(path.name)[0] or "image/jpeg")
+    return FileResponse(
+        path,
+        media_type=mimetypes.guess_type(path.name)[0] or "image/jpeg",
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.get("/resume")
 def resume():
-    path = settings.content_dir / "resume.pdf"
+    path = settings.resume_path
+    if not path.is_file():
+        path = settings.content_dir / "resume.pdf"
     if not path.is_file():
         raise HTTPException(404, "Resume not found")
-    # Passing filename makes the browser download the file instead of opening it.
-    return FileResponse(path, media_type="application/pdf", filename=RESUME_FILENAME)
+    return FileResponse(
+        path,
+        media_type="application/pdf",
+        filename=RESUME_FILENAME,
+        headers={"Cache-Control": "no-store"},
+    )

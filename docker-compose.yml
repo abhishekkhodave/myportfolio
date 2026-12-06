@@ -4,9 +4,10 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: sqlite:////data/portfolio.db
+      RESUME_PATH: /data/resume.pdf
       CORS_ORIGINS: ""
     volumes:
-      - portfolio-data:/data                       # messages, projects, uploaded photos live here
+      - portfolio-data:/data                       # database, uploaded photos, and latest resume
       - ./backend/app/content:/app/app/content:ro  # profile.json, resume.pdf, fallback profile photo
     restart: unless-stopped
 
