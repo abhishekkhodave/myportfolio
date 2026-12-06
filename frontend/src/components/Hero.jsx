@@ -7,7 +7,10 @@ import { SOCIAL_ICONS, SOCIAL_LABELS } from './SocialIcons'
  *  the real profile content (name/title/summary) rather than the
  *  template's own copy, per product decision. */
 export default function Hero({ profile }) {
-  const socialLinks = (profile.links || []).filter((link) => SOCIAL_LABELS.includes(link.label) && link.url)
+  const socialLinks = (profile.links || []).filter((link) => {
+    if (!link.label?.trim() || !link.url?.trim()) return false
+    return /^(https?:\/\/|mailto:)/i.test(link.url.trim())
+  })
   const [photoOk, setPhotoOk] = useState(profile.has_hero_photo)
   const initials = profile.name.split(' ').map((part) => part[0]).join('')
 
@@ -31,15 +34,15 @@ export default function Hero({ profile }) {
               <nav className="intro-socials" aria-label="Contact and social profiles">
                 {socialLinks.map((link) => (
                   <a
-                    className={`intro-social-link social-${link.label.toLowerCase()}`}
-                    href={link.url}
-                    key={link.label}
+                    className={`intro-social-link${SOCIAL_LABELS.includes(link.label) ? ` social-${link.label.toLowerCase()}` : ' intro-social-text'}`}
+                    href={link.url.trim()}
+                    key={`${link.label}-${link.url}`}
                     aria-label={link.label}
                     title={link.label}
-                    target={link.url.startsWith('http') ? '_blank' : undefined}
-                    rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    target={/^https?:\/\//i.test(link.url.trim()) ? '_blank' : undefined}
+                    rel={/^https?:\/\//i.test(link.url.trim()) ? 'noopener noreferrer' : undefined}
                   >
-                    {SOCIAL_ICONS[link.label]}
+                    {SOCIAL_ICONS[link.label] || link.label}
                   </a>
                 ))}
               </nav>

@@ -209,6 +209,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 .intro-socials { margin-top: 32px; display: flex; align-items: center; gap: 14px; }
 .intro-social-link { display: grid; place-items: center; width: 30px; height: 30px; color: var(--intro-muted); }
+.intro-social-text { width: auto; font-size: 0.875rem; text-decoration: none; }
 .intro-social-link:hover { color: var(--intro-accent); }
 .intro-social-link svg { display: block; width: 20px; height: 20px; fill: currentColor; }
 .intro-social-link.social-email svg,
