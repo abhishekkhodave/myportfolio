@@ -84,6 +84,11 @@ export const uploadPhoto = (slot, file) => {
 }
 export const activatePhoto = (id) => request(`/admin/photos/${id}/activate`, { method: 'PUT' })
 export const deletePhoto = (id) => request(`/admin/photos/${id}`, { method: 'DELETE' })
+export const uploadResume = (file) => {
+  const form = new FormData()
+  form.append('file', file)
+  return request('/admin/resume', { method: 'POST', body: form })
+}
 
 // The gallery <img> can't attach the X-Admin-Token header itself, so this
 // fetches the bytes through `request`'s auth and hands back a blob: URL

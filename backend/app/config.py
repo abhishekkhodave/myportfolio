@@ -10,12 +10,12 @@ class Settings:
     def __init__(self) -> None:
         env = os.environ.get
         self.content_dir = Path(env("CONTENT_DIR", Path(__file__).parent / "content"))
-        # Separate from content_dir: that one is mounted read-only in
-        # docker-compose.yml (hand-edited resume/fallback photo), while
-        # uploaded photos need to be written at runtime — so they live
-        # next to the SQLite file on the same writable "data" volume.
+        # content_dir is mounted read-only in Docker; runtime uploads live
+        # separately so they can be replaced without changing source assets.
         self.photos_dir = Path(env("PHOTOS_DIR", Path(__file__).parent.parent / "data" / "photos"))
         self.photos_dir.mkdir(parents=True, exist_ok=True)
+        self.resume_path = Path(env("RESUME_PATH", Path(__file__).parent.parent / "data" / "resume.pdf"))
+        self.resume_path.parent.mkdir(parents=True, exist_ok=True)
         self.database_url = env("DATABASE_URL", "sqlite:///./data/portfolio.db")
         self.cors_origins = _csv(env("CORS_ORIGINS", "http://localhost:5173"))
 

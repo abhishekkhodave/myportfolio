@@ -15,7 +15,7 @@ docker-compose.yml
 | File | What it does |
 | --- | --- |
 | `profile.json` | All text on the site: summary, career pipeline, skills, stats, links |
-| `resume.pdf` | Served by the Download resume button |
+| `resume.pdf` | Bundled fallback served by the Download resume button until replaced in Admin |
 | `profile.jpg` | **Add your photo here** (`.jpg`, `.jpeg`, `.png` or `.webp`, named `profile`). Until then the site shows your initials. |
 
 Edit `profile.json`, save, and refresh. With Docker the folder is mounted read-only, so no rebuild is needed.
@@ -82,6 +82,13 @@ Set `CORS_ORIGINS` on the backend to both exact site origins, separated by a com
 `ADMIN_TOKEN` only in the backend's environment settings; never set it as a `VITE_` variable. The
 admin API requires this token, but a Static Site does not use the additional Nginx Basic Auth gate
 configured by Docker Compose.
+
+In Admin → Resume, upload a PDF (up to 10 MB) to replace the current downloadable resume. The
+backend writes it to `RESUME_PATH` and serves that file from `/api/resume`; the bundled
+`backend/app/content/resume.pdf` remains the fallback. Docker Compose stores uploads in its
+persistent `portfolio-data` volume. For Render, set `RESUME_PATH` to a file on a persistent disk
+(for example `/var/data/resume.pdf`, with the disk mounted at `/var/data`) if uploads must survive
+service restarts and redeploys. Without persistent storage, runtime uploads can be lost.
 
 ## Add projects later (admin routes)
 

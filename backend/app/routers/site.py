@@ -115,8 +115,14 @@ def profile_photo(slot: str, db: Session = Depends(get_db)):
 
 @router.get("/resume")
 def resume():
-    path = settings.content_dir / "resume.pdf"
+    path = settings.resume_path
+    if not path.is_file():
+        path = settings.content_dir / "resume.pdf"
     if not path.is_file():
         raise HTTPException(404, "Resume not found")
-    # Passing filename makes the browser download the file instead of opening it.
-    return FileResponse(path, media_type="application/pdf", filename=RESUME_FILENAME)
+    return FileResponse(
+        path,
+        media_type="application/pdf",
+        filename=RESUME_FILENAME,
+        headers={"Cache-Control": "no-store"},
+    )

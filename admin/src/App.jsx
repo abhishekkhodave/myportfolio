@@ -10,6 +10,7 @@ import SkillsPage from './pages/SkillsPage'
 import CareerPage from './pages/CareerPage'
 import ProjectsPage from './pages/ProjectsPage'
 import MessagesPage from './pages/MessagesPage'
+import ResumePage from './pages/ResumePage'
 
 export default function App() {
   const { status, error, verify, signIn, signOut } = useAuth()
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/career" element={<CareerPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/messages" element={<MessagesPage />} />
+          <Route path="/resume" element={<ResumePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
