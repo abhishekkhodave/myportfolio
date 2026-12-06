@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { apiUrl } from '../api'
 import NetworkGraphic from './NetworkGraphic'
-import { SOCIAL_ICONS, SOCIAL_LABELS } from './SocialIcons'
+import { socialIconForLink } from './SocialIcons'
 
 /** Intro page — ported from the template's network-graphic hero. Keeps
  *  the real profile content (name/title/summary) rather than the
  *  template's own copy, per product decision. */
 export default function Hero({ profile }) {
-  const socialLinks = (profile.links || []).filter((link) => SOCIAL_LABELS.includes(link.label) && link.url)
+  const socialLinks = (profile.links || []).filter((link) => {
+    if (!link.label?.trim() || !link.url?.trim()) return false
+    return /^(https?:\/\/|mailto:)/i.test(link.url.trim())
+  })
   const [photoOk, setPhotoOk] = useState(profile.has_hero_photo)
   const initials = profile.name.split(' ').map((part) => part[0]).join('')
 
@@ -29,19 +32,23 @@ export default function Hero({ profile }) {
             </div>
             {socialLinks.length > 0 && (
               <nav className="intro-socials" aria-label="Contact and social profiles">
-                {socialLinks.map((link) => (
-                  <a
-                    className={`intro-social-link social-${link.label.toLowerCase()}`}
-                    href={link.url}
-                    key={link.label}
-                    aria-label={link.label}
-                    title={link.label}
-                    target={link.url.startsWith('http') ? '_blank' : undefined}
-                    rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {SOCIAL_ICONS[link.label]}
-                  </a>
-                ))}
+                {socialLinks.map((link) => {
+                  const socialIcon = socialIconForLink(link)
+                  const external = /^https?:\/\//i.test(link.url.trim())
+                  return (
+                    <a
+                      className={`intro-social-link${socialIcon ? ` social-${socialIcon.name}` : ' intro-social-text'}`}
+                      href={link.url.trim()}
+                      key={`${link.label}-${link.url}`}
+                      aria-label={link.label}
+                      title={link.label}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                    >
+                      {socialIcon?.icon || link.label}
+                    </a>
+                  )
+                })}
               </nav>
             )}
           </div>
